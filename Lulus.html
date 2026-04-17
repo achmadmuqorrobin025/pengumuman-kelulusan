@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Hasil Kelulusan | MTs Sunan Ampel Mulyosari</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, 'Roboto', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e0f0e8 0%, #c8dfd4 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Ornamen islami sederhana */
+        body::before {
+            content: "﴿۞﴾";
+            font-size: 160px;
+            opacity: 0.04;
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            pointer-events: none;
+            font-family: serif;
+        }
+
+        /* Kartu utama */
+        .card-login {
+            max-width: 500px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 48px;
+            box-shadow: 0 30px 45px -15px rgba(0, 32, 0, 0.25);
+            overflow: hidden;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(60, 100, 70, 0.2);
+        }
+
+        /* Header Madrasah */
+        .header-mts {
+            background: linear-gradient(115deg, #1b4d3b, #256f50);
+            padding: 32px 20px 28px;
+            text-align: center;
+            color: white;
+        }
+
+        .header-mts h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-mts h1 span {
+            font-size: 2.2rem;
+        }
+
+        .sub-title {
+            font-size: 0.85rem;
+            margin-top: 12px;
+            opacity: 0.9;
+            font-weight: 500;
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* Area form */
+        .form-area {
+            padding: 34px 28px 30px 28px;
+        }
+
+        .input-group {
+            margin-bottom: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-weight: 700;
+            color: #1b4d3b;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid #2a7a5a;
+            padding-left: 14px;
+        }
+
+        .input-group input {
+            padding: 14px 20px;
+            font-size: 1rem;
+            border: 2px solid #deeae4;
+            border-radius: 60px;
+            background: #fefefc;
+            transition: all 0.25s;
+            outline: none;
+            font-weight: 500;
+            color: #1a3f30;
+        }
+
+        .input-group input:focus {
+            border-color: #256f50;
+            box-shadow: 0 0 0 3px rgba(37, 111, 80, 0.2);
+            background: #ffffff;
+        }
+
+        .input-group input::placeholder {
+            color: #b7cfc2;
+            font-weight: 400;
+            font-size: 0.85rem;
+        }
+
+        /* Tombol cek */
+        .btn-cek {
+            width: 100%;
+            background: linear-gradient(100deg, #1b4d3b, #2a7a5a);
+            border: none;
+            padding: 16px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 12px 0 10px 0;
+            box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 1px;
+        }
+
+        .btn-cek:hover {
+            background: linear-gradient(100deg, #123b2c, #1f6248);
+            transform: scale(0.98);
+        }
+
+        /* Area hasil */
+        .result-container {
+            margin: 20px 0 8px 0;
+        }
+
+        /* Kartu hasil LULUS */
+        .card-lulus {
+            background: linear-gradient(135deg, #eafff0, #d9f5e5);
+            border-radius: 36px;
+            padding: 28px 22px;
+            text-align: center;
+            border-left: 8px solid #1f9a5a;
+            box-shadow: 0 10px 20px rgba(0, 60, 20, 0.1);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .card-lulus h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f6e3f;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .card-lulus .badge-success {
+            background: #1f9a5a;
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 8px;
+        }
+
+        /* Kartu hasil TIDAK LULUS */
+        .card-tidak {
+            background: linear-gradient(135deg, #615252, #ffe8df);
+            border-radius: 36px;
+            padding: 28px 22px;
+            text-align: center;
+            border-left: 8px solid #ff0000;
+            box-shadow: 0 10px 20px rgba(100, 40, 0, 0.08);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .card-tidak h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #f00000;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .card-tidak .badge-failed {
+            background: #ff000d;
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 8px;
+        }
+
+        /* Info data siswa */
+        .info-siswa {
+            margin-top: 24px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 28px;
+            padding: 16px;
+            font-size: 0.9rem;
+            text-align: left;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .info-siswa p {
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-bottom: 1px dashed #ccc8;
+            padding: 6px 4px;
+        }
+
+        .info-siswa strong {
+            color: #1b4d3b;
+        }
+
+        /* Pesan error */
+        .error-message {
+            background: #fff1ed;
+            color: #e40101;
+            padding: 14px 18px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            border-left: 5px solid #ff0000;
+        }
+
+        /* Animasi */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tombol kembali ke halaman login */
+        .btn-back {
+            background: #eef3f0;
+            border: 2px solid #c0d9cf;
+            color: #1b4d3b;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 20px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            background: #e2f0ea;
+            border-color: #2a7a5a;
+        }
+
+        .clean-foot {
+            height: 4px;
+            background: transparent;
+        }
+
+        @media (max-width: 480px) {
+            .form-area {
+                padding: 24px 20px;
+            }
+            .card-lulus h2, .card-tidak h2 {
+                font-size: 1.5rem;
+            }
+            .header-mts h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="card-login" id="loginCard">
+    <div class="header-mts">
+        <h1>
+            <span></span> Pengumuman Kelulusan
+        </h1>
+        <div class="sub-title">MTs Sunan Ampel Mulyosari Tahun 2025/2026</div>
+    </div>
+
+    <div class="form-area">
+        <div class="input-group">
+            <label>🔖 NISN (Nomor Induk Siswa Nasional)</label>
+            <input type="text" id="nisnInput" placeholder="Masukkan NISN 10 digit (contoh: 0051234567)" autocomplete="off">
+        </div>
+        <div class="input-group">
+            <label>📅 Tanggal Lahir</label>
+            <input type="date" id="tglLahirInput">
+        </div>
+
+        <button class="btn-cek" id="btnLoginCek">
+            🔍 LIHAT HASIL KELULUSAN
+        </button>
+
+        <div id="resultArea" class="result-container">
+            <!-- hasil kelulusan akan tampil disini (lulus/tidak) -->
+        </div>
+    </div>
+    <div class="clean-foot"></div>
+</div>
+
+<script>
+    // ------------------------------
+    // DATA SISWA BERDASARKAN NISN & TANGGAL LAHIR
+    // ------------------------------
+    const dataSiswa = [
+        {
+            nisn: "0051234567",
+            tglLahir: "2009-05-12",
+            nama: "Ahmad Faiz Al Farisi",
+            lulus: true,
+        },
+        {
+            nisn: "0051245678",
+            tglLahir: "2009-11-03",
+            nama: "Raka Septian Wijaya",
+            lulus: false,
+        },
+    ];
+
+    // Fungsi mencari siswa berdasarkan NISN dan tanggal lahir
+    function cariSiswaByNisnDanTgl(nisn, tglLahir) {
+        if (!nisn || !tglLahir) return null;
+        const nisnBersih = nisn.trim();
+        return dataSiswa.find(siswa => 
+            siswa.nisn === nisnBersih && siswa.tglLahir === tglLahir
+        );
+    }
+
+    // Validasi input
+    function validasiInput(nisn, tgl) {
+        if (!nisn || nisn.trim() === "") {
+            return "NISN tidak boleh kosong. Masukkan NISN 10 digit.";
+        }
+        if (nisn.trim().length < 5) {
+            return "NISN tidak valid, pastikan NISN sesuai kartu siswa.";
+        }
+        if (!tgl) {
+            return "Tanggal lahir harus dipilih.";
+        }
+        return null;
+    }
+
+    // Format tanggal tampilan (DD/MM/YYYY) dari YYYY-MM-DD
+    function formatTanggal(tglYyyyMmDd) {
+        if (!tglYyyyMmDd) return "-";
+        const parts = tglYyyyMmDd.split("-");
+        if (parts.length !== 3) return tglYyyyMmDd;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    // Escape HTML untuk keamanan
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // Menyimpan data siswa yang sedang login ke sessionStorage
+    function simpanDataSiswa(siswa) {
+        if (siswa) {
+            sessionStorage.setItem('siswaKelulusan', JSON.stringify({
+                nisn: siswa.nisn,
+                tglLahir: siswa.tglLahir,
+                nama: siswa.nama,
+                lulus: siswa.lulus,
+            }));
+        }
+    }
+
+    // Membaca data siswa dari sessionStorage
+    function ambilDataSiswa() {
+        const data = sessionStorage.getItem('siswaKelulusan');
+        if (data) {
+            return JSON.parse(data);
+        }
+        return null;
+    }
+
+    // Hapus data session (logout)
+    function hapusDataSiswa() {
+        sessionStorage.removeItem('siswaKelulusan');
+    }
+
+    // ========== HALAMAN HASIL KELULUSAN (pindah halaman) ==========
+    // Fungsi ini mengubah tampilan card menjadi halaman hasil kelulusan
+    // User tidak otomatis kembali, harus mengklik tombol "KEMBALI"
+    function tampilkanHalamanHasil(siswa) {
+        if (!siswa) {
+            // Jika tidak ada data, reload ke halaman login
+            window.location.reload();
+            return;
+        }
+
+        const tglFormatted = formatTanggal(siswa.tglLahir);
+        const isLulus = siswa.lulus === true;
+        
+        // Buat konten halaman hasil
+        let hasilHTML = '';
+        if (isLulus) {
+            hasilHTML = `
+                <div class="card-lulus">
+                    <h2>
+                        🎉 SELAMAT! 🎉
+                    </h2>
+                    <div style="font-size: 1.7rem; font-weight: 800; color: #0f6e3f; margin: 8px 0;">
+                        ANDA DINYATAKAN LULUS
+                    </div>
+                    <div class="badge-success">STATUS : LULUS</div>
+                    <div class="info-siswa">
+                        <p><strong>Nama Lengkap</strong> <span>${escapeHtml(siswa.nama)}</span></p>
+                        <p><strong>NISN</strong> <span>${escapeHtml(siswa.nisn)}</span></p>
+                        <p><strong>Tanggal Lahir</strong> <span>${escapeHtml(tglFormatted)}</span></p>
+                    </div>
+                </div>
+            `;
+        } else {
+            hasilHTML = `
+                <div class="card-tidak">
+                    <h2>
+                        💔 MOHON MAAF 💔
+                    </h2>
+                    <div style="font-size: 1.6rem; font-weight: 800; color: #bc5727; margin: 8px 0;">
+                        ANDA TIDAK DINYATAKAN LULUS
+                    </div>
+                    <div class="badge-failed"> STATUS : TIDAK LULUS</div>
+                    <div class="info-siswa">
+                        <p><strong>Nama Lengkap</strong> <span>${escapeHtml(siswa.nama)}</span></p>
+                        <p><strong>NISN</strong> <span>${escapeHtml(siswa.nisn)}</span></p>
+                        <p><strong>Tanggal Lahir</strong> <span>${escapeHtml(tglFormatted)}</span></p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Ubah seluruh konten card menjadi halaman hasil
+        const card = document.getElementById('loginCard');
+        card.innerHTML = `
+            <div class="header-mts">
+                <h1>
+                    <span></span> Hasil Kelulusan
+                </h1>
+                <div class="sub-title">MTs Sunan Ampel Mulyosari Tahun 2025/2026</div>
+            </div>
+            <div class="form-area">
+                <div id="resultArea" class="result-container">
+                    ${hasilHTML}
+                </div>
+                <button class="btn-back" id="btnKembaliKeLogin">
+                    KEMBALI KE HALAMAN LOGIN
+                </button>
+            </div>
+            <div class="clean-foot"></div>
+        `;
+
+        // Tambahkan event listener untuk tombol kembali
+        // Tombol ini hanya akan berfungsi jika user mengkliknya (tidak otomatis)
+        const btnKembali = document.getElementById('btnKembaliKeLogin');
+        if (btnKembali) {
+            btnKembali.addEventListener('click', function() {
+                // Hapus data session dan kembali ke halaman login
+                hapusDataSiswa();
+                window.location.reload();
+            });
+        }
+    }
+
+    // ========== PROSES LOGIN & PENGECEKAN ==========
+    function prosesCekKelulusan() {
+        const nisn = document.getElementById("nisnInput").value;
+        const tglLahir = document.getElementById("tglLahirInput").value;
+        
+        const errorMsg = validasiInput(nisn, tglLahir);
+        const resultDiv = document.getElementById("resultArea");
+        
+        if (errorMsg) {
+            resultDiv.innerHTML = `<div class="error-message">⚠️ ${escapeHtml(errorMsg)}</div>`;
+            return;
+        }
+        
+        // Cari siswa berdasarkan NISN dan tanggal lahir
+        const siswa = cariSiswaByNisnDanTgl(nisn.trim(), tglLahir);
+        
+        if (!siswa) {
+            // Jika tidak ditemukan, tampilkan error di area hasil (tetap di halaman login)
+            resultDiv.innerHTML = `
+                <div class="error-message">
+                    ⚠️ Data tidak ditemukan! Pastikan NISN dan Tanggal Lahir sesuai dengan database madrasah.
+                </div>
+                <div style="margin-top:12px; font-size:0.75rem; text-align:center; color:#4f7a68;">Gunakan NISN valid & tanggal lahir yang terdaftar.</div>
+            `;
+            return;
+        }
+        
+        // Jika data ditemukan, simpan ke sessionStorage dan PINDAH HALAMAN ke halaman hasil
+        simpanDataSiswa(siswa);
+        tampilkanHalamanHasil(siswa);
+    }
+    
+    // ========== EVENT LISTENER ==========
+    const tombolCek = document.getElementById("btnLoginCek");
+    if (tombolCek) {
+        tombolCek.addEventListener("click", prosesCekKelulusan);
+    }
+    
+    // Event Enter pada input NISN dan tanggal lahir
+    const inputNisn = document.getElementById("nisnInput");
+    const inputTgl = document.getElementById("tglLahirInput");
+    
+    function handleEnter(e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            prosesCekKelulusan();
+        }
+    }
+    if (inputNisn) inputNisn.addEventListener("keypress", handleEnter);
+    if (inputTgl) inputTgl.addEventListener("keypress", handleEnter);
+    
+    // ========== SAAT HALAMAN PERTAMA KALI DIMUAT ==========
+    // Cek apakah sudah ada data siswa di sessionStorage
+    // Jika ada, langsung tampilkan halaman hasil (misal setelah refresh, tetap di halaman hasil sampai user klik kembali)
+    // Jika tidak ada, tampilkan halaman login biasa
+    window.addEventListener("DOMContentLoaded", () => {
+        const siswaTersimpan = ambilDataSiswa();
+        if (siswaTersimpan) {
+            // Jika ada data tersimpan, langsung tampilkan halaman hasil (tidak perlu login ulang)
+            // User harus mengklik tombol "KEMBALI" untuk kembali ke login
+            tampilkanHalamanHasil(siswaTersimpan);
+        } else {
+            // Tampilkan pesan awal di halaman login
+            const areaAwal = document.getElementById("resultArea");
+            if (areaAwal) {
+                areaAwal.innerHTML = `
+                    <div style="background:#f6fcf9; border-radius: 28px; padding: 24px 16px; text-align: center; border: 1px solid #cae3d8;">
+                        <p style="margin-top: 12px; color: #2b6e50; font-weight: 500;">Masukkan NISN & Tanggal Lahir untuk mengetahui status kelulusan.</p>
+                        <p style="font-size: 0.75rem; margin-top: 12px; color:#6a9a82;">Contoh NISN: 0051234567 | Tanggal lahir sesuai akta</p>
+                    </div>
+                `;
+            }
+            if (inputNisn) {
+                inputNisn.placeholder = "Contoh: 0051234567";
+            }
+            // Set default date picker agar tidak kosong (opsional)
+            if (inputTgl && !inputTgl.value) {
+                // Tidak set default biar user memilih sendiri
+            }
+        }
+    });
+</script>
+</body>
+</html>
